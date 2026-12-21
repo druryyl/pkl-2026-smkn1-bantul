@@ -1,0 +1,47 @@
+@RentalMotor.Api_HostAddress = http://localhost:5177
+
+GET {{RentalMotor.Api_HostAddress}}/api/motor
+Accept: application/json
+
+###
+
+GET {{RentalMotor.Api_HostAddress}}/api/motor?search=Honda
+Accept: application/json
+
+###
+
+GET {{RentalMotor.Api_HostAddress}}/api/motor/1
+Accept: application/json
+
+###
+
+POST {{RentalMotor.Api_HostAddress}}/api/motor
+Content-Type: application/json
+
+{
+  "noPolisi": "AB1234CD",
+  "merek": "Honda",
+  "tipe": "Vario 150",
+  "tahun": 2022,
+  "warna": "Hitam",
+  "tarifSewa": 150000
+}
+
+###
+
+PUT {{RentalMotor.Api_HostAddress}}/api/motor/1
+Content-Type: application/json
+
+{
+  "noPolisi": "AB1234CD",
+  "merek": "Honda",
+  "tipe": "Vario 150",
+  "tahun": 2022,
+  "warna": "Merah",
+  "tarifSewa": 160000,
+  "status": "Tersedia"
+}
+
+###
+
+DELETE {{RentalMotor.Api_HostAddress}}/api/motor/1
