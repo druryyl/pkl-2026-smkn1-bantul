@@ -21,4 +21,8 @@ app.UseCors("Vue");
 app.UseSwagger();
 app.UseSwaggerUI();
 app.MapControllers();
+
+// Redirect root (http://localhost:5177) ke Swagger UI
+app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
+
 app.Run();
